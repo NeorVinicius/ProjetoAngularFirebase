@@ -1,15 +1,59 @@
 <ion-content [fullscreen]="true">
-    <!-- {{}} ->  -->
-    <ion-row *ngFor="let tarefa of this.projeto">
-        <ion-col>Descrição: {{ tarefa.descricao }}</ion-col> 
-        <ion-col>Local: {{ tarefa.local }}</ion-col>
-        <ion-col>Horário de Inicio: {{ tarefa.hora_inicio }}</ion-col>
-        <ion-col>Horário de Término: {{ tarefa.hora_termino }}</ion-col>
-        <ion-col *ngIf="tarefa.status == 'Em espera'" style="color: orange">Status: {{ tarefa.status  }}</ion-col>
-        <ion-col *ngIf="tarefa.status == 'Concluído'" style="color: green">Status: {{ tarefa.status  }}</ion-col>
-        <ion-col *ngIf="tarefa.status == 'Em andamento'" style="color: blue">Status: {{ tarefa.status  }}</ion-col>
-    </ion-row>
-    
-    
+
+    <table border="1">
+        <tr>
+            <th>ISBN:</th>
+            <th>Titulo:</th>
+            <th>Categoria:</th>
+            <th>Ações:</th>
+        </tr>
+        <ng-container *ngFor="let livro of this. livros">
+            <tr>
+                <td>{{ livro.isbn }}</td>
+                <td>{{ livro.titulo }}</td>
+                <td>
+                    <ion-card>
+                        <ng-container *ngFor="let cat of this. livro.categoria">
+                            <ion-label>{{ cat.nome }}</ion-label>
+                            <br>
+                        </ng-container>
+                    </ion-card>
+                    
+                </td>
+                <td>
+                    <ion-button>
+                        <ion-icon name="trash-outline"></ion-icon>
+                    </ion-button>
+                    <ion-button>
+                        <ion-icon name="pencil-outline"></ion-icon>
+                    </ion-button>
+                </td>
+            </tr>
+        </ng-container>
+
+
+        <table border="1">
+        <tr>
+            <th>ISBN:</th>
+            <th>Titulo:</th>
+            <th>Categoria:</th>
+            <th>Ações:</th>
+        </tr>
+        <ng-container *ngFor="let produto of this. produtos">
+            <tr>
+                <td>{{ livro.isbn }}</td>
+                <td>{{ livro.titulo }}</td>
+                <td>
+                    <ion-button>
+                        <ion-icon name="trash-outline"></ion-icon>
+                    </ion-button>
+                    <ion-button>
+                        <ion-icon name="pencil-outline"></ion-icon>
+                    </ion-button>
+                </td>
+            </tr>
+        </ng-container>
+
+    </table>
     
 </ion-content>
