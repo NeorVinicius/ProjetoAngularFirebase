@@ -1,13 +1,40 @@
 <ion-content [fullscreen]="true">
     <!-- {{}} ->  -->
-    <ion-row *ngFor="let tarefa of this.projeto">
-        <ion-col>Descrição: {{ tarefa.descricao }}</ion-col> 
-        <ion-col>Local: {{ tarefa.local }}</ion-col>
-        <ion-col>Horário de Inicio: {{ tarefa.hora_inicio }}</ion-col>
-        <ion-col>Horário de Término: {{ tarefa.hora_termino }}</ion-col>
-        <ion-col *ngIf="tarefa.status == 'Em espera'" style="color: orange">Status: {{ tarefa.status  }}</ion-col>
-        <ion-col *ngIf="tarefa.status == 'Concluído'" style="color: green">Status: {{ tarefa.status  }}</ion-col>
-        <ion-col *ngIf="tarefa.status == 'Em andamento'" style="color: blue">Status: {{ tarefa.status  }}</ion-col>
+
+    <ion-row>
+        <ion-col size="12">
+            <ion-segment value="brasil">
+
+                <ion-segment-button value="brasil">
+                    <ion-label>Brasil</ion-label>
+                </ion-segment-button>
+
+                 <ion-segment-button value="china">
+                    <ion-label>China</ion-label>
+                </ion-segment-button>
+
+                 <ion-segment-button value="peru">
+                    <ion-label>Peru</ion-label>
+                </ion-segment-button>
+
+                 <ion-segment-button value="jordania">
+                    <ion-label>Jordânia</ion-label>
+                </ion-segment-button>
+
+                 <ion-segment-button value="italia">
+                    <ion-label>Itália</ion-label>
+                </ion-segment-button>
+
+                 <ion-segment-button value="india">
+                    <ion-label>Índia</ion-label>
+                </ion-segment-button>
+                
+                 <ion-segment-button value="mexico">
+                    <ion-label>México</ion-label>
+                </ion-segment-button>
+
+            </ion-segment>
+        </ion-col>
     </ion-row>
     
     
